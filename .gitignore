@@ -1,0 +1,19 @@
+# Datasets are BITS-only access and contain personal data — never commit them
+data/*
+!data/README.md
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Large experiment outputs (commit small summary CSVs only if needed)
+results/*.npy
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
