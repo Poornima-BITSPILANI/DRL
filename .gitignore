@@ -17,3 +17,6 @@ results/*.npy
 Thumbs.db
 .vscode/
 .idea/
+
+# Assignment brief (course material, BITS-only) — keep out of the repo
+DRL_Lab_Assignment_1_Prayogshala.pdf

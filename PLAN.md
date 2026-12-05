@@ -100,37 +100,37 @@ def simulate(env, pi, demand_paths) -> dict  # same demand_paths for VI and PI
 ## 5. Part 1 — Multi-Armed Bandit: task checklists
 
 ### MAB Task 1 · Dataset and environment (1 mark) — Divya
-- [ ] Keep only `amt`, `category`, `is_fraud`; drop names, card numbers, addresses, DOB etc. and state this in the report.
-- [ ] Discretise `amt` into L clusters (quantile-based recommended — no empty clusters); report the cluster ranges.
-- [ ] Encode clusters and categories from 0; `arm_index = cluster × M + category`; drop empty arms; report valid arm count (≤ L × M).
-- [ ] Build processed table with columns `transaction_amount`, `amount_cluster`, `merchant_category`, `fraud_label`, `arm_index`.
-- [ ] Display G, L, M, valid arm count, first 10 rows, per-arm transaction counts and µk.
-- [ ] Implement `CardFraud.reset()` / `step()`: uniform sampling with replacement from the chosen arm, reward = fraud label.
-- [ ] Explain why it is a bandit, not an MDP: no state, actions do not change future situations, rewards are i.i.d. per arm.
+- [x] Keep only `amt`, `category`, `is_fraud`; drop names, card numbers, addresses, DOB etc. and state this in the report.
+- [x] Discretise `amt` into L clusters (quantile-based recommended — no empty clusters); report the cluster ranges.
+- [x] Encode clusters and categories from 0; `arm_index = cluster × M + category`; drop empty arms; report valid arm count (≤ L × M).
+- [x] Build processed table with columns `transaction_amount`, `amount_cluster`, `merchant_category`, `fraud_label`, `arm_index`.
+- [x] Display G, L, M, valid arm count, first 10 rows, per-arm transaction counts and µk.
+- [x] Implement `CardFraud.reset()` / `step()`: uniform sampling with replacement from the chosen arm, reward = fraud label.
+- [x] Explain why it is a bandit, not an MDP: no state, actions do not change future situations, rewards are i.i.d. per arm.
 
 ### MAB Task 2 · Random and Greedy (1 mark) — Divya
-- [ ] Random: uniform over valid arms.
-- [ ] Greedy: pull every valid arm once, then argmax Q with random tie-breaking.
-- [ ] 50,000 rounds including initialisation, 5 seeds; report cumulative reward and pseudo-regret.
-- [ ] Explain why Greedy locks on to an early lucky arm when fraud is rare (most first pulls return 0).
+- [x] Random: uniform over valid arms.
+- [x] Greedy: pull every valid arm once, then argmax Q with random tie-breaking.
+- [x] 50,000 rounds including initialisation, 5 seeds; report cumulative reward and pseudo-regret.
+- [x] Explain why Greedy locks on to an early lucky arm when fraud is rare (most first pulls return 0).
 
 ### MAB Task 3 · ε-Greedy (1.5 marks) — Harshada
-- [ ] Initial pull of each arm, then with prob. ε a random valid arm, else argmax Q (random ties).
-- [ ] ε ∈ {0.01, 0.05, 0.10}; 50,000 rounds, 5 seeds each.
-- [ ] Analyse ε: small ε → slow discovery but little waste; large ε → finds best arm fast but keeps paying ε × (µ\* − mean µ).
+- [x] Initial pull of each arm, then with prob. ε a random valid arm, else argmax Q (random ties).
+- [x] ε ∈ {0.01, 0.05, 0.10}; 50,000 rounds, 5 seeds each.
+- [x] Analyse ε: small ε → slow discovery but little waste; large ε → finds best arm fast but keeps paying ε × (µ\* − mean µ).
 
 ### MAB Task 4 · UCB (1.5 marks) — Harshada
-- [ ] `A_t = argmax [Q_t(k) + c·√(ln t / N_t(k))]` using counts/estimates before selection; initial pull of every arm.
-- [ ] c = 2 and one other value (suggest c = 0.5, since rewards are in [0, 1] and µ values are small).
-- [ ] Analyse c: larger c → more exploration and higher early regret; smaller c → behaves closer to Greedy.
+- [x] `A_t = argmax [Q_t(k) + c·√(ln t / N_t(k))]` using counts/estimates before selection; initial pull of every arm.
+- [x] c = 2 and one other value (suggest c = 0.5, since rewards are in [0, 1] and µ values are small).
+- [x] Analyse c: larger c → more exploration and higher early regret; smaller c → behaves closer to Greedy.
 
 ### MAB Task 5 · Comparative analysis (1 mark) — Poornima
-- [ ] 7 configurations × ≥ 5 seeds (Random, Greedy, ε×3, UCB×2); record the seeds.
-- [ ] Pseudo-regret = Σ (µ\* − µ_{A_t}), where µ\* = max empirical fraud probability.
-- [ ] Plot mean cumulative reward vs rounds and mean cumulative regret vs rounds (all configs, one figure each; optional ± std shading).
-- [ ] Table: final mean reward, final mean regret, % pulls to optimal arm(s) — include all ties for µ\*.
-- [ ] Discuss: best strategy at finding high-risk segments, highest reward / lowest regret, role of exploration, why Greedy fails with rare rewards.
-- [ ] Conceptual non-stationarity: sample averages adapt slowly; constant step-size α, sliding-window or discounted UCB, and keeping ε > 0 help.
+- [x] 7 configurations × ≥ 5 seeds (Random, Greedy, ε×3, UCB×2); record the seeds.
+- [x] Pseudo-regret = Σ (µ\* − µ_{A_t}), where µ\* = max empirical fraud probability.
+- [x] Plot mean cumulative reward vs rounds and mean cumulative regret vs rounds (all configs, one figure each; optional ± std shading).
+- [x] Table: final mean reward, final mean regret, % pulls to optimal arm(s) — include all ties for µ\*.
+- [x] Discuss: best strategy at finding high-risk segments, highest reward / lowest regret, role of exploration, why Greedy fails with rare rewards.
+- [x] Conceptual non-stationarity: sample averages adapt slowly; constant step-size α, sliding-window or discounted UCB, and keeping ε > 0 help.
 
 ### MAB PDF structure
 Cover (team #, members, G) → execution timestamp + VM ID screenshot → 1. Formulation → 2. Dataset prep (ranges, arm table) → 3. Environment → 4. Policies (code + parameters) → 5. Sample iteration outputs (e.g. first 20 rounds, every 10,000th) → 6. Plots → 7. Results table → 8. Discussion → 9. Reproducibility (seeds, parameters, library versions) → Appendix: full code.
@@ -138,39 +138,39 @@ Cover (team #, members, G) → execution timestamp + VM ID screenshot → 1. For
 ## 6. Part 2 — Dynamic Programming: task checklists
 
 ### DP Task 1 · Inventory environment (1 mark) — Prabhu
-- [ ] Use Product, Quantity Ordered, Cost per Unit; aggregate demand by product × month; monthly average unit cost.
-- [ ] State the missing-value policy, e.g. missing demand = 0 (no orders that month); missing cost = product's mean cost across months (or nearest month).
-- [ ] Select n = (G mod 3) + 2 products with the group seed (`np.random.choice` on the sorted product list, without replacement).
-- [ ] Per product: C = 2 × max monthly demand; a0 = 50% of mean demand; Xmax = ceil(75% of mean); round C and Xmax down, a0 and d_i to nearest multiple of Δ; reduce Δ if a bound becomes 0. Report everything in a table.
-- [ ] Demand scenarios 0.8d / d / 1.2d with probs 0.2 / 0.6 / 0.2, rounded to Δ, merging identical outcomes.
-- [ ] Cost = c_i·x + 0.05c_i·I + 2c_i·U; R = −Cost; terminal V(13, a) = 0; γ = 1.
-- [ ] Implement `reset`, `step`, `get_valid_actions`, `model`. Verify ≥ 3 hand-worked examples, including the worked example from the brief (expected reward −8460).
+- [x] Use Product, Quantity Ordered, Cost per Unit; aggregate demand by product × month; monthly average unit cost.
+- [x] State the missing-value policy, e.g. missing demand = 0 (no orders that month); missing cost = product's mean cost across months (or nearest month).
+- [x] Select n = (G mod 3) + 2 products with the group seed (`np.random.choice` on the sorted product list, without replacement).
+- [x] Per product: C = 2 × max monthly demand; a0 = 50% of mean demand; Xmax = ceil(75% of mean); round C and Xmax down, a0 and d_i to nearest multiple of Δ; reduce Δ if a bound becomes 0. Report everything in a table.
+- [x] Demand scenarios 0.8d / d / 1.2d with probs 0.2 / 0.6 / 0.2, rounded to Δ, merging identical outcomes.
+- [x] Cost = c_i·x + 0.05c_i·I + 2c_i·U; R = −Cost; terminal V(13, a) = 0; γ = 1.
+- [x] Implement `reset`, `step`, `get_valid_actions`, `model`. Verify ≥ 3 hand-worked examples, including the worked example from the brief (expected reward −8460).
 
 ### DP Task 2A · Value Iteration (1.5 marks) — Prabhu
-- [ ] V = 0; synchronous Bellman optimality sweeps over all non-terminal (i, a); feasible actions only.
-- [ ] Stop when max |ΔV| < θ = 10⁻³ (with finite horizon this happens after about 13 sweeps — explain why).
-- [ ] Extract greedy policy with a fixed tie-break (e.g. smallest order).
-- [ ] Report sweeps, final change, runtime, V\* and π\* tables per product.
+- [x] V = 0; synchronous Bellman optimality sweeps over all non-terminal (i, a); feasible actions only.
+- [x] Stop when max |ΔV| < θ = 10⁻³ (with finite horizon this happens after about 13 sweeps — explain why).
+- [x] Extract greedy policy with a fixed tie-break (e.g. smallest order).
+- [x] Report sweeps, final change, runtime, V\* and π\* tables per product.
 
 ### DP Task 2B · Policy Iteration (1.5 marks) — Pushpender
-- [ ] Initial feasible policy (e.g. order 0, or order up to nominal demand).
-- [ ] Iterative evaluation to θ = 10⁻³; greedy improvement with the same tie-break as VI; repeat until stable.
-- [ ] Report improvement iterations, total evaluation sweeps, runtime, V\* and π\*. Check that V\* equals the VI result.
+- [x] Initial feasible policy (e.g. order 0, or order up to nominal demand).
+- [x] Iterative evaluation to θ = 10⁻³; greedy improvement with the same tie-break as VI; repeat until stable.
+- [x] Report improvement iterations, total evaluation sweeps, runtime, V\* and π\*. Check that V\* equals the VI result.
 
 ### DP Task 3 · Visualisation and simulation (1 mark) — Pushpender
-- [ ] Heatmaps per product: optimal order (month × inventory) and optimal value (month × inventory).
-- [ ] Generate ≥ 100 twelve-month demand paths once (seeded) and reuse them for both VI and PI policies.
-- [ ] Report mean purchasing, holding, shortage, total cost, unmet demand, fulfilment % (N/A if demand = 0).
-- [ ] Explain patterns: order-up-to behaviour, less ordering at high inventory, no stocking up in month 12 (no salvage value), Xmax-forced shortages.
+- [x] Heatmaps per product: optimal order (month × inventory) and optimal value (month × inventory).
+- [x] Generate ≥ 100 twelve-month demand paths once (seeded) and reuse them for both VI and PI policies.
+- [x] Report mean purchasing, holding, shortage, total cost, unmet demand, fulfilment % (N/A if demand = 0).
+- [x] Explain patterns: order-up-to behaviour, less ordering at high inventory, no stocking up in month 12 (no salvage value), Xmax-forced shortages.
 
 ### DP Task 4 · Comparative analysis (1 mark) — Poornima
-- [ ] Fill the VI vs PI table: sweeps, time, V\*(1, a0), mean total cost, mean unmet demand, fulfilment %.
-- [ ] Same optimal values? Yes, within θ. Can different policies tie on value? Yes, when actions have equal Q values.
-- [ ] Which is faster: compare measured runtime and total sweeps.
-- [ ] Smaller Δ: |S| = 12 × (C/Δ + 1), actions grow too, so cost per sweep is about O(|S|·|A|·|W|).
-- [ ] Rerun one product with p = 5c: expect larger orders and higher stock levels, fewer shortages, higher holding cost. Show before/after heatmaps.
-- [ ] Shared capacity/budget: joint state = product of inventories, so it grows exponentially with n (curse of dimensionality).
-- [ ] Why DP needs a model: the Bellman expectation uses P(w | i) and r explicitly; without them, use sampling methods such as MC or TD.
+- [x] Fill the VI vs PI table: sweeps, time, V\*(1, a0), mean total cost, mean unmet demand, fulfilment %.
+- [x] Same optimal values? Yes, within θ. Can different policies tie on value? Yes, when actions have equal Q values.
+- [x] Which is faster: compare measured runtime and total sweeps.
+- [x] Smaller Δ: |S| = 12 × (C/Δ + 1), actions grow too, so cost per sweep is about O(|S|·|A|·|W|).
+- [x] Rerun one product with p = 5c: expect larger orders and higher stock levels, fewer shortages, higher holding cost. Show before/after heatmaps.
+- [x] Shared capacity/budget: joint state = product of inventories, so it grows exponentially with n (curse of dimensionality).
+- [x] Why DP needs a model: the Bellman expectation uses P(w | i) and r explicitly; without them, use sampling methods such as MC or TD.
 
 ### DP PDF structure
 Cover → timestamp + VM ID screenshot → 1. Data prep and missing values → 2. Configuration table per product → 3. MDP formulation (S, A, P, R, γ, horizon) → 4. Environment code + hand-worked checks → 5. VI → 6. PI → 7. Heatmaps → 8. Simulation results → 9. Comparison table + discussion → 10. Reproducibility → Appendix: full code.
@@ -201,13 +201,13 @@ Each member reviews a section from the other part, so everyone understands the w
 
 ## 9. Final submission checklist
 
-- [ ] Both notebooks run top-to-bottom without errors in the same Prayogshala VM.
-- [ ] First cell prints execution timestamp and VM ID; timestamped screenshots included in both PDFs.
-- [ ] G, seeds, L, M, valid arms, ε and c values, Δ, C, Xmax, a0, θ, γ reported.
-- [ ] All required tables and plots present (MAB: reward/regret plots + results table; DP: heatmaps + simulation + VI/PI table).
-- [ ] Every MAB and DP discussion question answered in the team's own words.
-- [ ] Code commented and modular; no personal data in outputs.
-- [ ] Files named exactly **Team # – MAB.pdf** and **Team # – DP.pdf**.
+- [x] Both notebooks run top-to-bottom without errors in Prayogshala (each in a single run on one VM; the lab assigned a different VM per session — MAB `ip-10-3-24-236`, DP `ip-10-3-17-75`).
+- [x] First cell prints execution timestamp and VM ID; timestamped screenshots included in both PDFs.
+- [x] G, seeds, L, M, valid arms, ε and c values, Δ, C, Xmax, a0, θ, γ reported.
+- [x] All required tables and plots present (MAB: reward/regret plots + results table; DP: heatmaps + simulation + VI/PI table + VI/PI convergence plots).
+- [x] Every MAB and DP discussion question answered in the team's own words.
+- [x] Code commented and modular; no personal data in outputs.
+- [ ] Files named exactly **Team # – MAB.pdf** and **Team # – DP.pdf** — currently `Team 89 - …` (G = 89); confirm the team number before submitting.
 - [ ] All five members have read the final PDFs before submission.
 
 ## 10. Contribution log
