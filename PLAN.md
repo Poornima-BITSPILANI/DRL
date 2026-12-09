@@ -166,7 +166,7 @@ Cover (team #, members, G) → execution timestamp + VM ID screenshot → 1. For
 ### DP Task 4 · Comparative analysis (1 mark) — Poornima
 - [x] Fill the VI vs PI table: sweeps, time, V\*(1, a0), mean total cost, mean unmet demand, fulfilment %.
 - [x] Same optimal values? Yes, within θ. Can different policies tie on value? Yes, when actions have equal Q values.
-- [x] Which is faster: compare measured runtime and total sweeps.
+- [x] Which is faster: compare sweeps and backups (deterministic); measured runtime is only a few ms and varies between runs, so it is not used to rank the algorithms.
 - [x] Smaller Δ: |S| = 12 × (C/Δ + 1), actions grow too, so cost per sweep is about O(|S|·|A|·|W|).
 - [x] Rerun one product with p = 5c: expect larger orders and higher stock levels, fewer shortages, higher holding cost. Show before/after heatmaps.
 - [x] Shared capacity/budget: joint state = product of inventories, so it grows exponentially with n (curse of dimensionality).
@@ -201,14 +201,28 @@ Each member reviews a section from the other part, so everyone understands the w
 
 ## 9. Final submission checklist
 
-- [x] Both notebooks run top-to-bottom without errors in Prayogshala (each in a single run on one VM; the lab assigned a different VM per session — MAB `ip-10-3-24-236`, DP `ip-10-3-17-75`).
-- [x] First cell prints execution timestamp and VM ID; timestamped screenshots included in both PDFs.
+- [x] Both notebooks run top-to-bottom without errors in Prayogshala on **2026-12-09**, both on the same VM `ip-10-3-19-163` (DP 09:58:08 → 09:58:27, MAB 10:00:52 → 10:02:34).
+- [x] First cell prints execution timestamp and VM ID; timestamped start/finish screenshots (lab user ID and clock visible, session token cropped out) are the first two pages of both PDFs.
 - [x] G, seeds, L, M, valid arms, ε and c values, Δ, C, Xmax, a0, θ, γ reported.
 - [x] All required tables and plots present (MAB: reward/regret plots + results table; DP: heatmaps + simulation + VI/PI table + VI/PI convergence plots).
 - [x] Every MAB and DP discussion question answered in the team's own words.
+- [x] Every number in both discussions matches the printed outputs of the lab run (checked automatically against the lab notebooks).
 - [x] Code commented and modular; no personal data in outputs.
+- [x] Final PDFs in `reports/` and pushed to GitHub: `Team 89 - MAB.pdf` (36 pages), `Team 89 - DP.pdf` (75 pages).
 - [ ] Files named exactly **Team # – MAB.pdf** and **Team # – DP.pdf** — currently `Team 89 - …` (G = 89); confirm the team number before submitting.
 - [ ] All five members have read the final PDFs before submission.
+
+## 9a. Review fixes applied before the final run (2026-12-09)
+
+A review of the first submission draft raised three gaps; all were fixed, validated and re-run in the lab.
+
+| Gap raised | Fix |
+|---|---|
+| DP discussion numbers did not match the printed tables | Every number re-checked against the outputs; timing statements reworded so they hold for any run (no hard-coded milliseconds) |
+| VI-vs-PI effort claim incorrect (PI did unnecessary work in policy evaluation) | `policy_evaluation` now computes only the policy's action (Divya); results unchanged, PI runtime reduced; Q2 now compares sweeps and backups and states that neither algorithm is consistently cheaper |
+| MAB generalisations too strong | Main vs rare-reward regimes discussed separately, seed spread reported (ε = 0.01: 484.8 ± 358.0 vs UCB c = 0.5: 834.3 ± 11.1), reason for c = 0.5 corrected (it wins in both regimes) |
+
+Validation: both notebooks executed twice locally with an automated check of ~50 claims each, then once in the lab; the lab notebooks passed the same checks (code identical, no errors, all non-timing outputs unchanged).
 
 ## 10. Contribution log
 
