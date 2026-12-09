@@ -210,7 +210,7 @@ Each member reviews a section from the other part, so everyone understands the w
 - [x] Code commented and modular; no personal data in outputs.
 - [x] Final PDFs in `reports/` and pushed to GitHub: `Team 89 - MAB.pdf` (36 pages), `Team 89 - DP.pdf` (75 pages).
 - [x] Files named **Team 89 - MAB.pdf** and **Team 89 - DP.pdf** — team number 89 confirmed.
-- [x] All five members have reviewed the final PDFs (2026-12-09).
+- [ ] All five members have reviewed the final PDFs — **Divya H A** reviewed and contributed the review fixes (2026-12-09); **Gujar Harshada, Poornima T, Prabhu S and Pushpender** still to check and confirm.
 
 ## 9a. Review fixes applied before the final run (2026-12-09)
 
