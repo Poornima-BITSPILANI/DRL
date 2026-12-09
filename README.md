@@ -27,7 +27,7 @@ Submit **only these two files** (per the brief):
 | `Team 89 - MAB.pdf` | [`reports/Team 89 - MAB.pdf`](<reports/Team 89 - MAB.pdf>) |
 | `Team 89 - DP.pdf` | [`reports/Team 89 - DP.pdf`](<reports/Team 89 - DP.pdf>) |
 
-Each PDF starts with two **lab execution evidence** pages (start and finish screenshots showing the lab user ID, the lab clock, the execution timestamp and the VM ID), followed by the notebook printed in the lab run: formulation, commented code, iteration outputs, plots, results, analysis, seeds and parameters. The files are named with G = 89 — rename if the team number differs.
+Each PDF starts with two **lab execution evidence** pages (start and finish screenshots showing the lab user ID, the lab clock, the execution timestamp and the VM ID), followed by the notebook printed in the lab run: formulation, commented code, iteration outputs, plots, results, analysis, seeds and parameters. Team number 89 is confirmed and all five members have reviewed both PDFs.
 
 **Key results (G = 89):**
 - **MAB:** L = 5, M = 14, 69 valid arms, 7 configurations × 5 seeds × 50,000 rounds. In the main setting the best arm (µ\* = 1.0, only 20 transactions) is unusually easy to find: Greedy has the lowest regret (68.6), then UCB c = 0.5 (207.4). In the supplementary "rare reward" run (µ\* = 0.2009), ε-Greedy (ε = 0.01) has the lowest mean regret, UCB c = 0.5 is the most consistent, and Greedy finds the best arm in only 1 of 5 seeds — no single strategy wins in both regimes.

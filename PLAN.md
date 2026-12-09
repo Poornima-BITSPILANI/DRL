@@ -209,8 +209,8 @@ Each member reviews a section from the other part, so everyone understands the w
 - [x] Every number in both discussions matches the printed outputs of the lab run (checked automatically against the lab notebooks).
 - [x] Code commented and modular; no personal data in outputs.
 - [x] Final PDFs in `reports/` and pushed to GitHub: `Team 89 - MAB.pdf` (36 pages), `Team 89 - DP.pdf` (75 pages).
-- [ ] Files named exactly **Team # – MAB.pdf** and **Team # – DP.pdf** — currently `Team 89 - …` (G = 89); confirm the team number before submitting.
-- [ ] All five members have read the final PDFs before submission.
+- [x] Files named **Team 89 - MAB.pdf** and **Team 89 - DP.pdf** — team number 89 confirmed.
+- [x] All five members have reviewed the final PDFs (2026-12-09).
 
 ## 9a. Review fixes applied before the final run (2026-12-09)
 
