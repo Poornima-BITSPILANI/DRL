@@ -7591,8 +7591,8 @@ lost and penalised; leftover stock is carried forward and incurs a holding cost.
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Execution timestamp : 2026-12-05 18:47:19
-Virtual Machine ID  : ip-10-3-17-75.ap-south-1.compute.internal
+<pre>Execution timestamp : 2026-12-09 09:58:08
+Virtual Machine ID  : ip-10-3-19-163.ap-south-1.compute.internal
 Platform            : Linux-5.14.0-503.14.1.el9_5.x86_64-x86_64-with-glibc2.34
 Python 3.12.7 | numpy 1.26.4 | pandas 2.2.3 | matplotlib 3.10.1
 
@@ -8441,13 +8441,13 @@ maximum, the <strong>smallest order</strong> is chosen (used identically by VI a
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[VI] Intel Core i7-6950X (OEM/Tray): sweeps = 13, final change = 0.00e+00, runtime = 5.1 ms, V*(1, a0=10) = -157,190.04
+<pre>[VI] Intel Core i7-6950X (OEM/Tray): sweeps = 13, final change = 0.00e+00, runtime = 6.8 ms, V*(1, a0=10) = -157,190.04
      max |dV| per sweep: ['1.68e+05', '1.64e+05', '8.55e+03', '8.55e+03', '8.55e+03', '8.55e+03', '8.55e+03', '8.55e+03', '8.55e+03', '8.55e+03', '4.28e+03', '4.28e+03', '0']
-[VI] Samsung MZ-V6E250: sweeps = 13, final change = 0.00e+00, runtime = 10.8 ms, V*(1, a0=4) = -27,967.13
+[VI] Samsung MZ-V6E250: sweeps = 13, final change = 0.00e+00, runtime = 6.1 ms, V*(1, a0=4) = -27,967.13
      max |dV| per sweep: ['3.97e+04', '3.85e+04', '3.73e+04', '3.62e+04', '3.52e+04', '3.42e+04', '3.33e+04', '3.25e+04', '3.17e+04', '3.1e+04', '3.04e+04', '2.98e+04', '0']
-[VI] EVGA Z270 Classified K: sweeps = 13, final change = 0.00e+00, runtime = 7.2 ms, V*(1, a0=10) = -447,042.42
+[VI] EVGA Z270 Classified K: sweeps = 13, final change = 0.00e+00, runtime = 6.1 ms, V*(1, a0=10) = -447,042.42
      max |dV| per sweep: ['3.75e+05', '3.6e+05', '1.3e+05', '1.24e+05', '1.19e+05', '1.15e+05', '1.15e+05', '1.15e+05', '1.15e+05', '1.15e+05', '3.51e+03', '3.51e+03', '0']
-[VI] Transcend JetRam (JM1600KLH-4G) DDR3 4GB: sweeps = 13, final change = 0.00e+00, runtime = 6.0 ms, V*(1, a0=8) = -356,680.00
+[VI] Transcend JetRam (JM1600KLH-4G) DDR3 4GB: sweeps = 13, final change = 0.00e+00, runtime = 4.2 ms, V*(1, a0=8) = -356,680.00
      max |dV| per sweep: ['4e+05', '3.86e+05', '2.07e+04', '2.07e+04', '2.07e+04', '2.07e+04', '2.07e+04', '2.07e+04', '2.07e+04', '2.07e+04', '1.04e+04', '1.04e+04', '0']
 </pre>
 </div>
@@ -13191,20 +13191,38 @@ between equally good actions).</li>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">policy_evaluation</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">theta</span><span class="o">=</span><span class="n">THETA</span><span class="p">,</span> <span class="n">history</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Iterative evaluation of pi (synchronous sweeps). Returns V^pi and the number of sweeps.</span>
-<span class="sd">    If a list is passed as `history`, max |dV| of every sweep is appended to it (for the convergence plot)."""</span>
+<span class="w">    </span><span class="sd">"""Evaluate only the action selected by the current policy."""</span>
     <span class="n">lv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">n_levels</span><span class="p">)</span>
     <span class="n">sweeps</span> <span class="o">=</span> <span class="mi">0</span>
+
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">V_new</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">HORIZON</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">V_new</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">q_values</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">V</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])[</span><span class="n">lv</span><span class="p">,</span> <span class="n">pi</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
+            <span class="n">P</span><span class="p">,</span> <span class="n">NX</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">feas</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">tables</span><span class="p">()[</span><span class="n">i</span><span class="p">]</span>
+
+            <span class="c1"># Select only the action prescribed by the current policy</span>
+            <span class="n">action_idx</span> <span class="o">=</span> <span class="n">pi</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+            <span class="n">P_sel</span> <span class="o">=</span> <span class="n">P</span><span class="p">[</span><span class="n">lv</span><span class="p">,</span> <span class="n">action_idx</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="n">NX_sel</span> <span class="o">=</span> <span class="n">NX</span><span class="p">[</span><span class="n">lv</span><span class="p">,</span> <span class="n">action_idx</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="n">R_sel</span> <span class="o">=</span> <span class="n">R</span><span class="p">[</span><span class="n">lv</span><span class="p">,</span> <span class="n">action_idx</span><span class="p">,</span> <span class="p">:]</span>
+
+            <span class="c1"># Expected return for the selected action only</span>
+            <span class="n">V_new</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">P_sel</span> <span class="o">*</span> <span class="p">(</span><span class="n">R_sel</span> <span class="o">+</span> <span class="n">GAMMA</span> <span class="o">*</span> <span class="n">V</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="n">NX_sel</span><span class="p">])</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
         <span class="n">change</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">V_new</span> <span class="o">-</span> <span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-        <span class="n">V</span><span class="p">,</span> <span class="n">sweeps</span> <span class="o">=</span> <span class="n">V_new</span><span class="p">,</span> <span class="n">sweeps</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">V_new</span>
+        <span class="n">sweeps</span> <span class="o">+=</span> <span class="mi">1</span>
+
         <span class="k">if</span> <span class="n">history</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">change</span><span class="p">)</span>
+
         <span class="k">if</span> <span class="n">change</span> <span class="o">&lt;</span> <span class="n">theta</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">V</span><span class="p">,</span> <span class="n">sweeps</span>
+
 
 
 <span class="k">def</span> <span class="nf">policy_iteration</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">theta</span><span class="o">=</span><span class="n">THETA</span><span class="p">):</span>
@@ -13262,16 +13280,16 @@ between equally good actions).</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[PI] Intel Core i7-6950X (OEM/Tray): improvement iterations = 3, total evaluation sweeps = 18, runtime = 14.7 ms, V*(1, a0) = -157,190.04
+<pre>[PI] Intel Core i7-6950X (OEM/Tray): improvement iterations = 3, total evaluation sweeps = 18, runtime = 13.2 ms, V*(1, a0) = -157,190.04
      states changed per improvement: [48, 1, 0]
      max |V_PI - V_VI| = 0.00e+00 | states where policies differ = 0 of 588
-[PI] Samsung MZ-V6E250: improvement iterations = 3, total evaluation sweeps = 38, runtime = 18.5 ms, V*(1, a0) = -27,967.13
+[PI] Samsung MZ-V6E250: improvement iterations = 3, total evaluation sweeps = 38, runtime = 15.0 ms, V*(1, a0) = -27,967.13
      states changed per improvement: [192, 66, 0]
      max |V_PI - V_VI| = 0.00e+00 | states where policies differ = 0 of 384
-[PI] EVGA Z270 Classified K: improvement iterations = 4, total evaluation sweeps = 36, runtime = 15.6 ms, V*(1, a0) = -447,042.42
+[PI] EVGA Z270 Classified K: improvement iterations = 4, total evaluation sweeps = 36, runtime = 16.4 ms, V*(1, a0) = -447,042.42
      states changed per improvement: [96, 34, 2, 0]
      max |V_PI - V_VI| = 0.00e+00 | states where policies differ = 0 of 348
-[PI] Transcend JetRam (JM1600KLH-4G) DDR3 4GB: improvement iterations = 3, total evaluation sweeps = 18, runtime = 12.5 ms, V*(1, a0) = -356,680.00
+[PI] Transcend JetRam (JM1600KLH-4G) DDR3 4GB: improvement iterations = 3, total evaluation sweeps = 18, runtime = 9.2 ms, V*(1, a0) = -356,680.00
      states changed per improvement: [28, 1, 0]
      max |V_PI - V_VI| = 0.00e+00 | states where policies differ = 0 of 348
 </pre>
@@ -18503,7 +18521,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>VI</th>
 <td>13</td>
 <td>15132</td>
-<td>5.08</td>
+<td>6.84</td>
 <td>-157190.04</td>
 <td>158615.80</td>
 <td>212.0</td>
@@ -18513,7 +18531,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>PI</th>
 <td>18 eval sweeps + 3 improvements</td>
 <td>14076</td>
-<td>14.67</td>
+<td>13.17</td>
 <td>-157190.04</td>
 <td>158615.80</td>
 <td>212.0</td>
@@ -18524,7 +18542,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>VI</th>
 <td>13</td>
 <td>9828</td>
-<td>10.76</td>
+<td>6.14</td>
 <td>-27967.13</td>
 <td>28735.10</td>
 <td>13.2</td>
@@ -18534,7 +18552,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>PI</th>
 <td>38 eval sweeps + 3 improvements</td>
 <td>16860</td>
-<td>18.46</td>
+<td>15.03</td>
 <td>-27967.13</td>
 <td>28735.10</td>
 <td>13.2</td>
@@ -18545,7 +18563,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>VI</th>
 <td>13</td>
 <td>8892</td>
-<td>7.20</td>
+<td>6.06</td>
 <td>-447042.42</td>
 <td>446062.24</td>
 <td>129.9</td>
@@ -18555,7 +18573,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>PI</th>
 <td>36 eval sweeps + 4 improvements</td>
 <td>15264</td>
-<td>15.56</td>
+<td>16.36</td>
 <td>-447042.42</td>
 <td>446062.24</td>
 <td>129.9</td>
@@ -18566,7 +18584,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>VI</th>
 <td>13</td>
 <td>8892</td>
-<td>5.99</td>
+<td>4.16</td>
 <td>-356680.00</td>
 <td>356680.00</td>
 <td>88.0</td>
@@ -18576,7 +18594,7 @@ fulfilment % and the simulated mean cost with −V*(1, a0) (they should be close
 <th>PI</th>
 <td>18 eval sweeps + 3 improvements</td>
 <td>8316</td>
-<td>12.54</td>
+<td>9.19</td>
 <td>-356680.00</td>
 <td>356680.00</td>
 <td>88.0</td>
@@ -18682,8 +18700,8 @@ so one sweep costs O(|S| · |A| · |W|). We re-solve the product with the coarse
 <td>588</td>
 <td>1164</td>
 <td>13</td>
-<td>71.2</td>
-<td>4.85</td>
+<td>70.2</td>
+<td>5.18</td>
 <td>-157190.04</td>
 </tr>
 <tr>
@@ -18694,8 +18712,8 @@ so one sweep costs O(|S| · |A| · |W|). We re-solve the product with the coarse
 <td>1176</td>
 <td>4632</td>
 <td>13</td>
-<td>216.2</td>
-<td>6.82</td>
+<td>205.2</td>
+<td>6.72</td>
 <td>-157279.15</td>
 </tr>
 <tr>
@@ -18706,8 +18724,8 @@ so one sweep costs O(|S| · |A| · |W|). We re-solve the product with the coarse
 <td>2940</td>
 <td>26028</td>
 <td>13</td>
-<td>1309.1</td>
-<td>28.65</td>
+<td>1160.8</td>
+<td>17.11</td>
 <td>-155871.21</td>
 </tr>
 <tr>
@@ -18718,8 +18736,8 @@ so one sweep costs O(|S| · |A| · |W|). We re-solve the product with the coarse
 <td>5868</td>
 <td>98124</td>
 <td>13</td>
-<td>4841.2</td>
-<td>59.18</td>
+<td>4382.7</td>
+<td>51.45</td>
 <td>-155871.21</td>
 </tr>
 </tbody>
@@ -18957,34 +18975,28 @@ before/after heatmaps for the product whose policy changes the most.</p>
 <p>Different policies can sometimes achieve the same optimal value. This can happen when multiple order quantities give the same outcome and cost, such as when the available inventory is already sufficient to meet demand. In such cases, more than one action can be equally optimal.</p>
 <p>Conclusion: VI and PI produced the same optimal values and policies in our experiment. However, in general, different policies can also achieve the same optimal value when multiple actions are equally good, and consistent tie-breaking is what keeps VI and PI aligned when this happens.</p>
 <p><strong>2. Which algorithm converges faster (runtime and computational effort)?</strong></p>
-<p>Based on our results, Value Iteration (VI) converged faster than Policy Iteration (PI) for all four products.</p>
-<p>VI took only 13 sweeps for every product, with execution times ranging from 1.34 ms to 3.11 ms.</p>
-<p>PI took more time because it performs two steps repeatedly: policy evaluation and policy improvement. It first evaluates the current policy and then improves it. The number of evaluation sweeps varied from 18 to 38, resulting in higher execution times of 2.14 ms to 3.61 ms.</p>
-<p>VI updates the values directly using the Bellman optimality equation, considering the best possible action in each update. Therefore, it does not need to fully evaluate a policy before improving it.</p>
-<p>Conclusion: VI was faster and required less execution time in our experiment. PI required more evaluation work before reaching a stable policy. However, performance may vary depending on the problem and state space.</p>
+<p>Both algorithms finish in only a few milliseconds per product (see the execution-time column of the comparison table). These times change from run to run by more than the gap between Value Iteration (VI) and Policy Iteration (PI), so we compare computational effort mainly through sweeps and backups, which are identical on every run.</p>
+<p>VI required 13 sweeps for every product, while PI required 18 to 38 policy-evaluation sweeps across multiple policy-improvement iterations.</p>
+<p>However, the number of backups does not consistently favour VI. PI used fewer backups for Intel (14,076 vs. 15,132) and Transcend (8,316 vs. 8,892). This is because a policy-evaluation sweep evaluates only the actions selected by the current policy, whereas VI considers the maximum over all feasible actions at each state. Therefore, an individual PI evaluation sweep is computationally cheaper than a VI sweep.</p>
+<p>In our finite-horizon problem, VI is effectively performing backward induction. Since the horizon is 12 months, a single backward pass of 12 sweeps is sufficient to obtain the exact optimal values. The 13th sweep confirms convergence, with no further change in values.</p>
+<p><strong>Conclusion:</strong> Neither algorithm is consistently cheaper. VI needs fewer sweeps for every product (13 vs. 18 to 38), while PI needs fewer backups for Intel and Transcend because a PI evaluation sweep is cheaper than a VI sweep. The measured run times are too small and too variable to separate the two algorithms reliably.</p>
 <p><strong>3. How does reducing Δ affect the state space and complexity?</strong></p>
 <p>Reducing Δ makes the inventory grid finer and allows the algorithm to consider more inventory levels and order quantities.</p>
-<p>From our results, when Δ decreases from 10 to 5 and then to 2, the number of states increases from 588 to 1,176 and then to 2,940. The feasible state-action pairs also increase significantly from 1,164 to 26,028.</p>
-<p>As a result, VI takes more time to execute, increasing from 2.46 ms to 6.04 ms. However, the number of VI sweeps remains the same at 13 because the sweep count depends mainly on the 12-month finite horizon, not the number of inventory levels.</p>
-<p>The optimal initial-state value also remains nearly similar, with only small changes as the inventory grid becomes finer.</p>
+<p>From our results, as Δ decreases through 10, 5, 2 and 1, the number of non-terminal states increases from 588 to 1,176, 2,940 and 5,868. The feasible state-action pairs increase from 1,164 to 4,632, 26,028 and 98,124, respectively.</p>
+<p>Measured VI time (the "VI time (ms)" column) stays small, about 10 ms or less, for Δ = 10 and Δ = 5, which is too small to separate reliably, and is several times larger at Δ = 1. The time to build the transition model grows even faster, by more than an order of magnitude from Δ = 10 to Δ = 1. The number of VI sweeps remains 13 for every grid because the sweep count depends mainly on the 12-month finite horizon, not the number of inventory levels.</p>
+<p>The optimal initial-state values are −157,190.04, −157,279.15, −155,871.21 and −155,871.21 for Δ = 10, 5, 2 and 1, respectively, remaining similar as the inventory grid becomes finer.</p>
 <p>Conclusion: A smaller Δ gives more detailed inventory decisions but increases the state space, feasible actions and computation time. Therefore, we need to balance accuracy and computational complexity when choosing Δ.</p>
 <p><strong>4. Shortage penalty 5 × purchase cost.</strong></p>
-<p>When the shortage penalty increases from 2 times to 5 times the purchase cost, the value function becomes more negative for all four products because unmet demand becomes more expensive.</p>
+<p>When the shortage penalty increases from 2 times to 5 times the purchase cost, the optimal initial-state value becomes more negative for all four products because unmet demand becomes more expensive.</p>
 <p>However, the ordering policy changed only for EVGA Z270 Classified K (6 of 348 states). This is not because EVGA had more order options available — in fact, all four products have the same restrictive action set, since Xmax equals Δ for every product (e.g. Intel and EVGA can both only choose to order 0 or exactly Xmax = 10). So extra available actions are not the reason.</p>
 <p>The real reason is the demand pattern. Intel, Samsung and Transcend each have demand concentrated in a single month, so their ordering decision is never a close call: either ordering is clearly worth it, or it clearly is not, regardless of the exact penalty size. EVGA is the only product with demand spread across two separate months (143 units in month 2 and 83 units in month 10). This creates in-between states where the policy must decide whether to hold inventory across the gap between the two demand events, and some of these decisions are close calls under p = 2c. Raising the penalty to p = 5c tips 6 of these close-call states from accepting a shortage to ordering more.</p>
-<p>For EVGA, the mean order quantity increased from 1.84 to 2.01, and demand fulfilment improved from 40.93% to 48.29%. Unmet demand decreased from 129.9 to 113.7 units. However, the total cost increased from 446,062.24 to 914,591.66 because purchase, holding and shortage costs all became higher.</p>
-<p>Conclusion: Increasing the shortage penalty always makes the value function worse (more negative), but it only changes the optimal ordering policy when some states were already close to indifferent between ordering and not ordering. In our experiment, this happened only for EVGA, because it is the only product with demand spread across two months instead of one.</p>
+<p>For EVGA, the mean order quantity increased from 1.84 to 2.01, and demand fulfilment improved from 40.93% to 48.29%. Mean unmet demand decreased from 129.9 to 113.7 units. However, mean total cost increased from 446,062.24 to 914,591.66 because mean purchase, holding and shortage costs all became higher.</p>
+<p>Conclusion: Increasing the shortage penalty made the optimal initial-state value more negative for all four products, but it changed the ordering policy only for EVGA. In our experiment, the policy changed where some states were close to indifferent between ordering and not ordering; EVGA is the only product with demand spread across two months instead of one.</p>
 <p><strong>5. Shared warehouse capacity or purchasing budget.</strong></p>
 <p>In our project, we solved each product independently. If all four products share the same warehouse capacity or purchasing budget, we need to solve them together.</p>
 <p>The state will contain the inventory levels of all four products instead of just one product.</p>
-<p>For example:
-[
-s=(i,a_1,a_2,a_3,a_4)
-]</p>
-<p>Similarly, the action will contain the order quantities for all four products:
-[
-x=(x_1,x_2,x_3,x_4)
-]</p>
+<p>For example: s = (i, a1, a2, a3, a4)</p>
+<p>Similarly, the action will contain the order quantities for all four products: x = (x1, x2, x3, x4)</p>
 <p>The algorithm must consider the combined warehouse capacity and purchasing budget while selecting the order quantities.</p>
 <p>As we add more products, the number of possible states and actions increases rapidly because every product adds more inventory and ordering combinations. This is called the Curse of Dimensionality.</p>
 <p>Conclusion: Solving all products together becomes more complex and requires more memory and computation than solving them independently. Shared capacity and budget constraints also make the ordering decisions dependent on each other.</p>
@@ -18992,9 +19004,9 @@ x=(x_1,x_2,x_3,x_4)
 <p>Dynamic Programming requires a known model because it calculates the expected future value by considering all possible outcomes and their probabilities.</p>
 <p>In our inventory project, the Bellman equation uses:</p>
 <ul>
-<li>(P(w|i)) – probability of each demand scenario.</li>
-<li>(r(i,a,x,w)) – reward or cost for each outcome.</li>
-<li>(a') – next inventory after demand.</li>
+<li>P(w | i) – probability of each demand scenario.</li>
+<li>r(i, a, x, w) – reward or cost for each outcome.</li>
+<li>a′ – next inventory after demand.</li>
 </ul>
 <p>Without knowing the demand probabilities and reward function, the algorithm cannot calculate the expected value of each action.</p>
 <p>In a real warehouse, if these details are unknown, we cannot directly use model-based DP. Instead, we can learn from actual experience by observing demand, rewards and inventory changes.</p>
@@ -19076,7 +19088,7 @@ x=(x_1,x_2,x_3,x_4)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Finished at: 2026-12-05 18:47:40 | VM ID: ip-10-3-17-75.ap-south-1.compute.internal
+<pre>Finished at: 2026-12-09 09:58:27 | VM ID: ip-10-3-19-163.ap-south-1.compute.internal
 </pre>
 </div>
 </div>

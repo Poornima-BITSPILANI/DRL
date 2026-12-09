@@ -7586,8 +7586,8 @@ investigation-scheduling problem, not a transaction-classification problem.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Execution timestamp : 2026-12-05 18:00:16
-Virtual Machine ID  : ip-10-3-24-236.ap-south-1.compute.internal
+<pre>Execution timestamp : 2026-12-09 10:00:52
+Virtual Machine ID  : ip-10-3-19-163.ap-south-1.compute.internal
 Platform            : Linux-5.14.0-503.14.1.el9_5.x86_64-x86_64-with-glibc2.34
 Python 3.12.7 | numpy 1.26.4 | pandas 2.2.3 | matplotlib 3.10.1
 
@@ -8993,7 +8993,7 @@ rounds count towards the 50,000.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Random     | final cum. reward = 1059.8 ± 28.9 | final pseudo-regret = 48949.3 | optimal pulls = 1.47% | 2.8s
+<pre>Random     | final cum. reward = 1059.8 ± 28.9 | final pseudo-regret = 48949.3 | optimal pulls = 1.47% | 2.9s
 Greedy     | final cum. reward = 49932.0 ± 0.0 | final pseudo-regret = 68.6 | optimal pulls = 99.86% | 5.3s
 Greedy seed 8900: most-pulled arm_index 2 (mu=1.0000), 100.0% of post-initialisation pulls
 Greedy seed 8901: most-pulled arm_index 2 (mu=1.0000), 100.0% of post-initialisation pulls
@@ -9620,9 +9620,9 @@ Greedy seed 8904: most-pulled arm_index 2 (mu=1.0000), 100.0% of post-initialisa
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>eps-Greedy (eps=0.01)  | reward = 49448.0 ± 15.6 | regret = 554.1 ± 15.3 | optimal pulls = 98.88% | 5.5s
-eps-Greedy (eps=0.05)  | reward = 47481.2 ± 43.7 | regret = 2520.6 ± 44.7 | optimal pulls = 94.93% | 5.4s
-eps-Greedy (eps=0.1)   | reward = 45041.0 ± 54.7 | regret = 4955.4 ± 51.4 | optimal pulls = 90.03% | 5.2s
+<pre>eps-Greedy (eps=0.01)  | reward = 49448.0 ± 15.6 | regret = 554.1 ± 15.3 | optimal pulls = 98.88% | 5.8s
+eps-Greedy (eps=0.05)  | reward = 47481.2 ± 43.7 | regret = 2520.6 ± 44.7 | optimal pulls = 94.93% | 5.7s
+eps-Greedy (eps=0.1)   | reward = 45041.0 ± 54.7 | regret = 4955.4 ± 51.4 | optimal pulls = 90.03% | 6.0s
 </pre>
 </div>
 </div>
@@ -9916,8 +9916,7 @@ eps-Greedy (eps=0.1)   | reward = 45041.0 ± 54.7 | regret = 4955.4 ± 51.4 | op
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-Task-4-%E2%80%94-Confidence-based-strategy:-UCB-(c-=-2-and-c-=-0.5)">5. Task 4 — Confidence-based strategy: UCB (c = 2 and c = 0.5)<a class="anchor-link" href="#5.-Task-4-%E2%80%94-Confidence-based-strategy:-UCB-(c-=-2-and-c-=-0.5)">¶</a></h2><p><code>A_t = argmax_k [ Q_t(k) + c·sqrt( ln t / N_t(k) ) ]</code> with Q_t, N_t taken <strong>before</strong> the current selection.
-We chose <strong>c = 0.5</strong> as the second value: rewards are in [0, 1] and all µk are small (≤ a few %), so
-c = 2 makes the bonus term much larger than the differences between arms; a smaller c should explore less.</p>
+Rewards are in [0, 1] and, apart from two arms (µ = 1.0 and 0.20), all µk are below 0.07. At t = 50,000 and N = 1,000, the bonus c·√(ln t / N) is ≈0.21 for c = 2 versus ≈0.05 for c = 0.5. With c = 2, this large bonus can make less-visited arms competitive despite their lower estimated rewards. Consequently, UCB continues sampling these arms more frequently, diverting pulls from better-performing arms. With c = 0.5, the smaller bonus reduces this continued exploration and allows the algorithm to exploit high-reward arms more often, resulting in lower regret in our experiment.</p>
 </div>
 </div>
 </div>
@@ -9951,8 +9950,8 @@ c = 2 makes the bonus term much larger than the differences between arms; a smal
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>UCB (c=2.0)  | reward = 47192.8 ± 5.9 | regret = 2807.0 ± 12.5 | optimal pulls = 94.34% | 9.3s
-UCB (c=0.5)  | reward = 49793.8 ± 1.6 | regret = 207.4 ± 3.4 | optimal pulls = 99.58% | 9.1s
+<pre>UCB (c=2.0)  | reward = 47192.8 ± 5.9 | regret = 2807.0 ± 12.5 | optimal pulls = 94.34% | 9.6s
+UCB (c=0.5)  | reward = 49793.8 ± 1.6 | regret = 207.4 ± 3.4 | optimal pulls = 99.58% | 9.0s
 </pre>
 </div>
 </div>
@@ -10233,7 +10232,7 @@ UCB (c=0.5)  | reward = 49793.8 ± 1.6 | regret = 207.4 ± 3.4 | optimal pulls =
 <li>c = 0.5: Reward was 49,793.8 and regret was 207.4.</li>
 </ul>
 <p>When c is higher, the exploration bonus increases, so the algorithm gives more chances to less-visited arms. When c is lower, the algorithm focuses more on arms with higher estimated rewards.</p>
-<p>In our experiment, c = 0.5 performed better because the best arm was easy to identify. With c = 2.0, extra exploration resulted in more selections of lower-reward arms.</p>
+<p>In our experiment, c = 0.5 performed better in both the main run (regret 207.4 vs. 2,807.0) and the supplementary rare-reward run below (834.3 vs. 7,966.4). With c = 2.0, the exploration bonus stays large compared with the small differences between the arms' fraud probabilities, so more pulls go to lower-reward arms.</p>
 <p>Conclusion: A lower c value gave better performance in our dataset, achieving higher reward and lower regret.</p>
 </div>
 </div>
@@ -10672,13 +10671,14 @@ Greedy seed 8904: locked on arm_index 27 (mu=0.0088, best is 0.2009)
 <li>UCB (c = 0.5) achieved a reward of 49,793.8, regret of 207.4 and selected the best arms 99.58% of the time.</li>
 </ul>
 <p>Both strategies also showed very consistent results across different random seeds.</p>
-<p>The main reason for this performance is that our best arm, Arm 2 (gas_transport, lowest amount cluster), has a fraud probability of 1.00. This means the first transaction investigated from this arm is fraudulent, making it very easy for the algorithms to identify it as the best arm.</p>
+<p>The main reason for this performance is that our best arm, Arm 2 (gas_transport, lowest amount cluster), has a fraud probability of 1.00. Since all 20 transactions in this arm were fraudulent, its empirical fraud probability is 1.0. This gives the learning algorithms a very strong signal when they investigate the arm during initialization, making it unusually easy to identify as the best arm.</p>
 <p>Therefore, Greedy performed very well because our dataset made it easy to identify the best arm without much exploration. This does not mean Greedy is always the best strategy. When the best arm is difficult to identify, exploration becomes more important, as we see in Q3.</p>
 <p><strong>2. Influence of exploration.</strong></p>
 <p>As ε increases from 0.01 to 0.10, reward decreases from 49,448 to 45,041, while regret increases from 554.1 to 4,955.4. This happens because the agent spends more time selecting random arms instead of the best-known arm.</p>
 <p>In UCB, exploration is directed. Its exploration bonus is higher for less-visited arms and decreases as an arm is selected more often. This helps the agent focus on arms that still need investigation.</p>
-<p>For example, UCB (c = 0.5) has a lower regret of 207.4 compared to ε-Greedy (ε = 0.01), which has a regret of 554.1. This shows that directed exploration can be more effective than random exploration.</p>
-<p>Conclusion: in our dataset, a small amount of directed exploration gives better results than frequent random exploration.</p>
+<p>In the main run, empirical µ* = 1.0 belongs to Arm 2, which contains only 20 transactions (all 20 were fraud). Greedy, ε-Greedy and UCB each pull every arm once at initialization, so the Arm 2 pull gives these learning policies an unusually strong immediate signal; Random does not learn from rewards. For the full 50,000-round main experiment, the cumulative regret ranking among the learning strategies is Greedy (68.6) &lt; UCB (c = 0.5) (207.4) &lt; ε-Greedy (ε = 0.01) (554.1) &lt; ε-Greedy (ε = 0.05) (2,520.6) &lt; UCB (c = 2.0) (2,807.0) &lt; ε-Greedy (ε = 0.10) (4,955.4).</p>
+<p>In the supplementary rare-reward run, the best arm has µ = 0.2009: ε-Greedy (ε = 0.01) has the lowest mean regret (484.8 ± 358.0 over 5 seeds), ahead of UCB (c = 0.5) (834.3 ± 11.1), although UCB is far more consistent across seeds. Greedy identifies the best arm in only 1 of 5 seeds.</p>
+<p>Conclusion: Therefore, the relative performance of these strategies depends on the reward distribution and how reliably the optimal arm can be identified. No single method performs best in both regimes.</p>
 <p><strong>3. Why Greedy may fail with rare rewards.</strong></p>
 <p>Greedy may fail when rewards are rare because it selects every arm only once during initialization and then always chooses the arm with the highest estimated value.</p>
 <p>When fraud is rare, the first investigation of a good arm may result in a legitimate transaction (reward = 0). Its estimated Q-value becomes zero, even though it may actually have a high fraud probability. Greedy may then ignore that arm and continue selecting a wrongly identified arm.</p>
@@ -10781,7 +10781,7 @@ Greedy seed 8904: locked on arm_index 27 (mu=0.0088, best is 0.2009)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Finished at: 2026-12-05 18:01:53 | VM ID: ip-10-3-24-236.ap-south-1.compute.internal
+<pre>Finished at: 2026-12-09 10:02:34 | VM ID: ip-10-3-19-163.ap-south-1.compute.internal
 </pre>
 </div>
 </div>
